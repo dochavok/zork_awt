@@ -115,5 +115,7 @@ Key NPCs are defined in `npcs.md`. NPCs covered there include all Dungeon Master
 
 ## Open Questions & Design Notes
 
-All open design questions are tracked in `todo.md`.
+Open design questions and planned work are GitHub issues: https://github.com/dochavok/zork_awt/issues. Issues are public, so they stay spoiler-free and link to the design-doc section that holds the details.
+
+`todo.md` was retired on 2026-11-22. "TODO #n" in these files and in commit messages refers to that file's history in git (its last version is in commit 06a47da), not to GitHub issue numbers.
 
