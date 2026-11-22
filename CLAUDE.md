@@ -22,6 +22,14 @@ All game design decisions are recorded in `c:\zork_awt\AWT_story_line\`:
 
 Do not store design decisions in memory files. Memory is for session context and cross-session reminders only — not authoritative content. If a design decision lives only in memory, it will eventually be lost.
 
+## Working Rules
+
+- **Show new game text before writing it.** Room descriptions, dialogue and item text go to Craig for review first. Write them to a source file only once he approves, however simple they look.
+- **Keep lines in the design files under 400 characters.** Grep cuts off longer lines (`[Omitted long matching line]`), which hides dialogue from searches. Break dialogue and descriptions at sentence or clause boundaries, one beat per line.
+- **Diagnose before fixing.** When a test passes or fails unexpectedly, first find out what's wrong and why (code, git history, test output, the design docs) and report that. Only then propose a fix. Never change a passing walkthrough to match an engine change without asking: a test that compares walkthrough to engine can't catch both being wrong against the design.
+- **Phase 1 (`zork_python/`): the ZIL source beats the walkthroughs.** Check behaviour in `1dungeon.zil`, `1actions.zil` and `gverbs.zil` before following a walkthrough. Where the Python port and the ZIL disagree, the port is wrong. `Research Report.md` summarises Zork I's mechanics (scoring, treasures, lamp life, puzzles); read it before the ZIL.
+- **Chance checks must work under `_always_max`.** The walkthroughs patch `random.randint` to always return its upper bound (`roundabout/walkthrough_runner.py`). With `chance` as the event's probability, write the check as "happens if `randint(1, 100) <= chance`" or "skipped if `randint(1, 100) > chance`". Never write "skipped if `randint(1, 100) <= skip_chance`": under the patch that guard never fires, and the event happens every time (the thief once robbed the player on every turn because of this).
+
 ## Reading Order for a New Session
 
 To get full context on the current state of the game, read in this order:
